@@ -1,0 +1,6 @@
+[project]
+name = "daftar-aldion"
+version = "1.0.0"
+description = "دفتر الديون"
+requires-python = ">=3.9"
+dependencies = ["flet>=0.25.0"]

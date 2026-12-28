@@ -1,0 +1,7 @@
+flet_env/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+main_backup.py
+manifest.json

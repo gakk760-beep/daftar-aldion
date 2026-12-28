@@ -1,0 +1,6 @@
+[user]
+	email = gakk760-beep@users.noreply.github.com
+	name = gakk760-beep
+[http]
+	version = HTTP/1.1
+	postBuffer = 52428800

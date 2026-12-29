@@ -133,7 +133,7 @@ def main(page: ft.Page):
             modal=True, bgcolor="#FDF6E3",
             title=ft.Text("شخص جديد", weight=ft.FontWeight.BOLD, color="#0F6E5C"),
             content=ft.Column([name_f, phone_f, bal_f], tight=True, spacing=10),
-            actions=[ft.TextButton("إلغاء", on_click=lambda e:(dlg.close(),page.update())),
+            actions=[ft.TextButton("إلغاء", on_click=lambda e:(page.pop_dialog(),page.update())),
                      ft.Button("إضافة", bgcolor="#0F6E5C", color="white", on_click=save)])
         page.overlay.append(dlg); dlg.open=True; page.update()
 
@@ -170,7 +170,7 @@ def main(page: ft.Page):
                 bgcolor="#FDF6E3",
                 title=ft.Text("دين جديد" if kind=='debt' else "تسجيل دفعة"),
                 content=ft.Column([f, note], tight=True, spacing=10),
-                actions=[ft.TextButton("إلغاء", on_click=lambda e:(dlg.close(),page.update())),
+                actions=[ft.TextButton("إلغاء", on_click=lambda e:(page.pop_dialog(),page.update())),
                          ft.Button("حفظ", bgcolor="#0F6E5C", color="white", on_click=ok)])
             page.overlay.append(dlg); dlg.open=True; page.update()
 

@@ -198,7 +198,7 @@ def main(page: ft.Page):
                     ft.Text("الرصيد الحالي", size=13, color="white70"),
                     ft.Text(f"{fmt(bal)} ل.س", size=28, color="white", weight=ft.FontWeight.BOLD)],
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=4),
-                bgcolor="#0F6E5C", padding=16, margin=ft.margin.all(12),
+                bgcolor="#0F6E5C", padding=16, margin=ft.Margin.all(12),
                 border_radius=16, alignment=ft.alignment.center),
             ft.Row([
                 ft.Button("+ دين جديد", bgcolor="#C62828", color="white",

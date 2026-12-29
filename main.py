@@ -134,7 +134,7 @@ def main(page: ft.Page):
             title=ft.Text("شخص جديد", weight=ft.FontWeight.BOLD, color="#0F6E5C"),
             content=ft.Column([name_f, phone_f, bal_f], tight=True, spacing=10),
             actions=[ft.TextButton("إلغاء", on_click=lambda e:(dlg.close(),page.update())),
-                     ft.ElevatedButton("إضافة", bgcolor="#0F6E5C", color="white", on_click=save)])
+                     ft.Button("إضافة", bgcolor="#0F6E5C", color="white", on_click=save)])
         page.overlay.append(dlg); dlg.open=True; page.update()
 
     def open_person(pid, name, phone, bal):
@@ -171,7 +171,7 @@ def main(page: ft.Page):
                 title=ft.Text("دين جديد" if kind=='debt' else "تسجيل دفعة"),
                 content=ft.Column([f, note], tight=True, spacing=10),
                 actions=[ft.TextButton("إلغاء", on_click=lambda e:(dlg.close(),page.update())),
-                         ft.ElevatedButton("حفظ", bgcolor="#0F6E5C", color="white", on_click=ok)])
+                         ft.Button("حفظ", bgcolor="#0F6E5C", color="white", on_click=ok)])
             page.overlay.append(dlg); dlg.open=True; page.update()
 
         def send_whatsapp(e):
@@ -201,10 +201,10 @@ def main(page: ft.Page):
                 bgcolor="#0F6E5C", padding=16, margin=ft.margin.all(12),
                 border_radius=16, alignment=ft.alignment.center),
             ft.Row([
-                ft.ElevatedButton("+ دين جديد", bgcolor="#C62828", color="white",
+                ft.Button("+ دين جديد", bgcolor="#C62828", color="white",
                                   style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=12)),
                                   on_click=lambda e: ask_tx("debt")),
-                ft.ElevatedButton("- تسجيل دفعة", bgcolor="#2E7D32", color="white",
+                ft.Button("- تسجيل دفعة", bgcolor="#2E7D32", color="white",
                                   style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=12)),
                                   on_click=lambda e: ask_tx("payment"))],
                 alignment=ft.MainAxisAlignment.CENTER, spacing=10),
@@ -227,7 +227,7 @@ def main(page: ft.Page):
 
     def fbtn(label, key):
         active = state["filter"] == key
-        return ft.ElevatedButton(label,
+        return ft.Button(label,
             bgcolor="#0F6E5C" if active else "white",
             color="white" if active else "black",
             style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=20)),

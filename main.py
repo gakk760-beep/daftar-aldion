@@ -199,7 +199,7 @@ def main(page: ft.Page):
                     ft.Text(f"{fmt(bal)} ل.س", size=28, color="white", weight=ft.FontWeight.BOLD)],
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=4),
                 bgcolor="#0F6E5C", padding=16, margin=ft.Margin.all(12),
-                border_radius=16, alignment=ft.alignment.center),
+                border_radius=16, alignment=ft.Alignment.CENTER),
             ft.Row([
                 ft.Button("+ دين جديد", bgcolor="#C62828", color="white",
                                   style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=12)),

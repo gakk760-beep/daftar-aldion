@@ -97,7 +97,7 @@ def main(page: ft.Page):
                 ft.Text("ل.س", size=10, color="grey")],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=2),
             padding=10, bgcolor="white", border_radius=14, expand=True,
-            border=ft.border.all(1, "#E0D9C7"))
+            border=ft.Border.all(1, "#E0D9C7"))
 
     def person_card(pid, name, phone, bal):
         color = "#C62828" if bal > 0 else "#2E7D32"
@@ -116,7 +116,7 @@ def main(page: ft.Page):
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER)],
                 vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8),
             padding=14, bgcolor="white", border_radius=16,
-            border=ft.border.all(1, "#E0D9C7"),
+            border=ft.Border.all(1, "#E0D9C7"),
             on_click=lambda e, p=pid, n=name, ph=phone, b=bal: open_person(p, n, ph, b))
 
     def add_person_dialog(e=None):
@@ -152,7 +152,7 @@ def main(page: ft.Page):
                             ft.Text(ts[:16], size=10, color="grey")], expand=True)],
                         spacing=8),
                     padding=10, bgcolor="white", border_radius=10,
-                    border=ft.border.all(1, "#E0D9C7"))
+                    border=ft.Border.all(1, "#E0D9C7"))
                 for _,a,k,n,ts in txs
             ] or [ft.Text("لا حركات بعد", color="grey")]
             page.update()

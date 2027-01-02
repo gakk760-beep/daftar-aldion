@@ -187,7 +187,7 @@ def main(page: ft.Page):
         view = ft.Column([
             ft.Container(
                 ft.Row([
-                    ft.IconButton(ft.Icons.ARROW_BACK, icon_color="white", on_click=lambda e:(page.views.pop(),page.update())),
+                    ft.IconButton(ft.Icons.ARROW_BACK, icon_color="white", on_click=lambda e: (page.views.pop() if len(page.views) > 1 else None if len(page.views) > 1 else None, page.update())),
                     ft.Text(name, size=20, weight=ft.FontWeight.BOLD, color="white"),
                     ft.IconButton(ft.Icons.PHONE, icon_color="white", on_click=lambda e: page.launch_url(f"tel:{phone}") if phone else None),
                     ft.IconButton(ft.Icons.CHAT, icon_color="white", on_click=send_whatsapp)],
@@ -211,6 +211,8 @@ def main(page: ft.Page):
             ft.Divider(),
             tx_col
         ], spacing=10, scroll=ft.ScrollMode.AUTO)
+        if not page.views:
+            page.views.append(ft.View("/", [ft.Text("")]))
         page.views.append(ft.View("/person", [ft.Container(view, padding=10, bgcolor="#FDF6E3", expand=True)]))
         render(); page.update()
 
